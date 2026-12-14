@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kishore Kumar R Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #0d2230;
+    --muted: #4d6376;
+    --line: #d5dee5;
+    --accent: #0a6f8f;
+    --accent-ink: #ffffff;
+    --ok: #15803d;
+    --c1: #0a6f8f;
+    --c2: #b45309;
+    --c3: #6d4fc2;
+    --c4: #15803d;
+    --c5: #be3a5b;
+    --hero-a: #08131c;
+    --hero-b: #0d3447;
+    --hero-fg: #e8f1f6;
+    --hero-dim: #8fb0c4;
+    --fibre: #ffb454;
+    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #08131c; --surface: #102130; --fg: #e6eef4; --muted: #93a8b9; --line: #21364a;
+      --accent: #55bcd9; --accent-ink: #05202b; --ok: #4ade80;
+      --c1: #55bcd9; --c2: #fbbf24; --c3: #a78bfa; --c4: #4ade80; --c5: #fb7185;
+      --hero-a: #050d14; --hero-b: #0a2636;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #08131c; --surface: #102130; --fg: #e6eef4; --muted: #93a8b9; --line: #21364a;
+    --accent: #55bcd9; --accent-ink: #05202b; --ok: #4ade80;
+    --c1: #55bcd9; --c2: #fbbf24; --c3: #a78bfa; --c4: #4ade80; --c5: #fb7185;
+    --hero-a: #050d14; --hero-b: #0a2636;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; padding-block: 0; }
+  .in {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--fibre); outline-offset: 2px; border-radius: 4px; }
+  p { margin: 0 0 1rem; max-width: 65ch; }
+  .label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.6rem; }
+
+  .hero {
+    background: linear-gradient(155deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    color: var(--hero-fg);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+    padding-bottom: 2.5rem;
+  }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2.25rem; }
+  .nav a { color: var(--hero-dim); text-decoration: none; padding: 0.25rem 0; }
+  .nav a:hover { color: var(--hero-fg); }
+  .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; align-items: center; }
+  .hero .label { color: var(--fibre); }
+  .hero h1 { font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 700; letter-spacing: -0.03em; }
+  .hero .role { font-size: 1.1rem; color: var(--hero-dim); margin: 0.9rem 0 1.5rem; max-width: 34rem; }
+  .hero .role strong { color: var(--hero-fg); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.15rem; border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--fibre); cursor: pointer; font-family: var(--body); }
+  .btn.primary { background: var(--fibre); color: #1a1205; }
+  .btn.ghost { background: transparent; color: var(--fibre); }
+  .btn:hover { filter: brightness(1.1); }
+
+  .net { min-width: 0; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 1rem 1rem 0.75rem; background: rgba(255,255,255,0.03); }
+  .net svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  .net figcaption { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--hero-dim); margin-top: 0.5rem; }
+  .net { margin: 0; }
+  .fibre-base { fill: none; stroke: rgba(255,255,255,0.16); stroke-width: 2.5; }
+  .fibre { fill: none; stroke: var(--fibre); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 6 10; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -32; } }
+  .n-box { fill: rgba(255,255,255,0.06); stroke: var(--hero-dim); stroke-width: 1.5; }
+  .n-split { fill: #2a1d07; stroke: var(--fibre); stroke-width: 2; }
+  .n-text { fill: var(--hero-fg); font-family: var(--mono); font-size: 15px; font-weight: 500; }
+  .n-dim { fill: var(--hero-dim); font-family: var(--mono); font-size: 12px; }
+  .n-on { fill: #4ade80; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem 1.5rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.14); }
+  .stat b { display: block; font-family: var(--display); font-size: 1.9rem; font-weight: 700; color: var(--fibre); line-height: 1; }
+  .stat span { display: block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--hero-dim); }
+
+  section { padding-block: 3rem 0.5rem; }
+  section h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+
+  .timeline { position: relative; padding-left: 1.75rem; display: grid; gap: 1.5rem; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .job { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.35rem; min-width: 0; }
+  .job::before { content: ""; position: absolute; left: -1.75rem; top: 1.45rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--line); }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; }
+  .job h3 { font-size: 1.3rem; }
+  .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+  .job .sub { color: var(--muted); margin: 0.25rem 0 1rem; }
+  .job .sub b { color: var(--fg); font-weight: 600; }
+  .job ul { margin: 1rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+  .job li { max-width: 65ch; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.35rem; }
+  .step { font-family: var(--mono); font-size: 0.78rem; padding: 0.3rem 0.65rem; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .arrow { color: var(--muted); font-family: var(--mono); }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--tone); border-radius: 8px; padding: 1rem 1.1rem 1.1rem; min-width: 0; }
+  .skill h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+  .skill .label { color: var(--tone); margin-bottom: 0.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.6rem 0 0; list-style: none; }
+  .chips li { font-family: var(--mono); font-size: 0.78rem; padding: 0.25rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+  .t1 { --tone: var(--c1); } .t2 { --tone: var(--c2); } .t3 { --tone: var(--c3); } .t4 { --tone: var(--c4); } .t5 { --tone: var(--c5); }
+
+  .feature { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.35rem; display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+  .project h3 { font-size: 1.15rem; }
+  .project p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .project .tech { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); margin-top: auto; overflow-wrap: anywhere; }
+  .project a { font-weight: 600; font-size: 0.92rem; }
+  .project.big { border-top: 4px solid var(--accent); }
+
+  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.85rem; }
+  .cert { display: flex; gap: 0.8rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; min-width: 0; }
+  .seal { flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--tone); color: #fff; font-family: var(--display); font-weight: 700; font-size: 0.8rem; }
+  .cert b { display: block; font-size: 0.95rem; line-height: 1.3; }
+  .cert span { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
+  .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .edu .item { border-left: 3px solid var(--accent); padding: 0.1rem 0 0.1rem 1rem; }
+  .edu .item b { display: block; }
+  .edu .item span { display: block; color: var(--muted); font-size: 0.92rem; }
+  .cgpa { font-family: var(--display); font-weight: 700; color: var(--ok); }
+
+  .contact { background: linear-gradient(155deg, var(--hero-a) 0%, var(--hero-b) 100%); color: var(--hero-fg); margin-top: 3.5rem; padding-block: 2.5rem 3rem; }
+  .contact h2 { margin-bottom: 0.5rem; }
+  .contact p { color: var(--hero-dim); }
+  .contact .label { color: var(--fibre); }
+  .contact-list { display: grid; gap: 0.7rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+  .contact-list li { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; align-items: baseline; }
+  .contact-list .k { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hero-dim); min-width: 5.5rem; }
+  .contact-list .v { overflow-wrap: anywhere; min-width: 0; }
+  .contact a { color: var(--fibre); }
+  .contact .btn.primary { color: #1a1205; }
+  .copied { font-size: 0.85rem; color: #4ade80; margin-left: 0.5rem; }
+  .foot { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.82rem; color: var(--hero-dim); }
+
+  @media (prefers-reduced-motion: reduce) { .fibre { animation: none; } * { transition: none !important; } }
+  body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="in">
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="label">Telecom &middot; Network Operations &middot; Cloud</p>
+        <h1>Kishore Kumar R</h1>
+        <p class="role"><strong>Network operations and technical support engineer</strong> with hands-on FTTH/GPON provisioning experience for Airtel and IVR support experience for Lebara Telecom.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/kishorekumar0111" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="net">
+        <svg viewBox="0 0 520 200" role="img" aria-label="Diagram of a GPON path: an OLT feeds a splitter, which serves three ONTs.">
+          <path class="fibre-base" d="M110 100 L222 100"/>
+          <path class="fibre-base" d="M258 100 C330 100 350 57 420 57"/>
+          <path class="fibre-base" d="M258 100 L420 100"/>
+          <path class="fibre-base" d="M258 100 C330 100 350 143 420 143"/>
+          <path class="fibre" d="M110 100 L222 100"/>
+          <path class="fibre" d="M258 100 C330 100 350 57 420 57"/>
+          <path class="fibre" d="M258 100 L420 100"/>
+          <path class="fibre" d="M258 100 C330 100 350 143 420 143"/>
+          <rect class="n-box" x="10" y="68" width="100" height="64" rx="8"/>
+          <text class="n-text" x="60" y="105" text-anchor="middle">OLT</text>
+          <circle class="n-split" cx="240" cy="100" r="18"/>
+          <text class="n-dim" x="240" y="142" text-anchor="middle">splitter</text>
+          <rect class="n-box" x="420" y="37" width="92" height="40" rx="8"/>
+          <rect class="n-box" x="420" y="80" width="92" height="40" rx="8"/>
+          <rect class="n-box" x="420" y="123" width="92" height="40" rx="8"/>
+          <text class="n-text" x="455" y="62" text-anchor="middle">ONT</text>
+          <text class="n-text" x="455" y="105" text-anchor="middle">ONT</text>
+          <text class="n-text" x="455" y="148" text-anchor="middle">ONT</text>
+          <circle class="n-on" cx="496" cy="45" r="3.5"/>
+          <circle class="n-on" cx="496" cy="88" r="3.5"/>
+          <circle class="n-on" cx="496" cy="131" r="3.5"/>
+          <text class="n-dim" x="60" y="156" text-anchor="middle">Huawei · Nokia</text>
+          <text class="n-dim" x="60" y="172" text-anchor="middle">ZTE · Tejas</text>
+          <text class="n-dim" x="60" y="188" text-anchor="middle">Altiplano</text>
+        </svg>
+        <figcaption>The FTTH/GPON path I provisioned and monitored at Indovision.</figcaption>
+      </figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>Telecom clients served</span></div>
+      <div class="stat"><b>5</b><span>OLT vendor platforms</span></div>
+      <div class="stat"><b>4</b><span>AWS Academy certificates</span></div>
+      <div class="stat"><b>3</b><span>Hands-on projects</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="experience">
+    <div class="in">
+      <p class="label">Experience</p>
+      <h2>From IVR support to broadband operations</h2>
+      <div class="timeline">
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Network Operations Center (NOC)</h3>
+            <span class="when">May 2026 to Sept 2026</span>
+          </div>
+          <p class="sub"><b>Indovision Services Pvt. Ltd.</b> &middot; Client: Airtel</p>
+          <div class="flow" aria-label="Workflow">
+            <span class="step">Provision OLT / ONT</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">VLAN + bridge service</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">Monitor alarms</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">Resolve with field teams</span>
+          </div>
+          <ul>
+            <li>Ran FTTH/GPON network operations and service provisioning.</li>
+            <li>Provisioned OLTs and ONTs across multiple vendor platforms: Huawei, Nokia, ZTE, Tejas and Altiplano.</li>
+            <li>Configured VLANs and bridge services for broadband activation, using CLI-based configuration and troubleshooting.</li>
+            <li>Migrated subscribers between vendor platforms.</li>
+            <li>Monitored the network and troubleshot OLT and ONT issues, watching alarms to keep service available.</li>
+            <li>Coordinated with field engineers and customer support teams to resolve issues.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3>Technical Support Engineer (L1)</h3>
+            <span class="when">Sept 2025 to May 2026</span>
+          </div>
+          <p class="sub"><b>Kaizen Secure Voiz Pvt Ltd</b> &middot; Client: Lebara Telecom Pvt Ltd</p>
+          <div class="flow" aria-label="Workflow">
+            <span class="step">Monitor IVR + call flow</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">Raise and fix tickets within SLA</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">Escalate to L2 / L3</span>
+          </div>
+          <ul>
+            <li>Monitored IVR systems for 24/7 uptime and smooth call flow, working with the NOC team.</li>
+            <li>Checked call routing in Keygo and monitored through Rviewer.</li>
+            <li>Restarted and maintained servers and IVR engines during scheduled shifts, and ran sanity tests on the voice biometric and face biometric systems.</li>
+            <li>Ran UAT for IVR using SIP/SDP VoIP, and used PuTTY for server access, monitoring and troubleshooting.</li>
+            <li>Managed daily backup reports and uploaded backups securely to AWS S3.</li>
+            <li>Handled IVR and system tickets within SLA, ran SQL delete queries for periodic data cleanup and reports, and produced daily IVR call count reports.</li>
+            <li>Supported multiple client servers, including server OS installation.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="in">
+      <p class="label">Skill map</p>
+      <h2>From the access network to the cloud</h2>
+      <div class="skills">
+        <div class="skill t1">
+          <p class="label">Access network</p>
+          <h3>FTTH, GPON, OLT and ONT</h3>
+          <ul class="chips"><li>Huawei</li><li>Nokia</li><li>ZTE</li><li>Tejas</li><li>Altiplano</li><li>CLI</li><li>Juniper Junos (learning)</li></ul>
+        </div>
+        <div class="skill t2">
+          <p class="label">Networking</p>
+          <h3>Fundamentals and troubleshooting</h3>
+          <ul class="chips"><li>TCP/IP</li><li>LAN/WAN</li><li>Router</li><li>Switch</li><li>VLAN</li><li>NAT</li><li>DHCP</li><li>DNS</li><li>VPN</li></ul>
+        </div>
+        <div class="skill t3">
+          <p class="label">Voice and support</p>
+          <h3>IVR and service operations</h3>
+          <ul class="chips"><li>IVR monitoring</li><li>SIP/SDP VoIP</li><li>UAT</li><li>Keygo</li><li>Rviewer</li><li>PuTTY</li><li>SQL</li><li>Ticketing</li></ul>
+        </div>
+        <div class="skill t4">
+          <p class="label">Cloud</p>
+          <h3>Amazon Web Services</h3>
+          <ul class="chips"><li>EC2</li><li>S3</li><li>IAM</li><li>Lambda</li><li>EBS</li></ul>
+        </div>
+        <div class="skill t5">
+          <p class="label">Build</p>
+          <h3>Code and embedded</h3>
+          <ul class="chips"><li>Python</li><li>PHP</li><li>HTML</li><li>CSS</li><li>ESP32</li><li>Arduino</li><li>MQTT</li><li>Firebase</li><li>Adafruit IO</li><li>Git</li><li>GitHub</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="in">
+      <p class="label">Projects</p>
+      <h2>Things I built</h2>
+      <div class="feature">
+        <article class="project big">
+          <h3>Smart IoT System for Rain Detection, Window Control and Gas Leak Safety</h3>
+          <div class="flow" aria-label="System flow">
+            <span class="step">ESP32</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">MQTT</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">Firebase + Adafruit IO</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step">Alerts</span>
+          </div>
+          <p>An ESP32 with Python-based automation logic and cloud integration. Firebase and Adafruit IO give remote monitoring and alerts, and a machine learning model (KNN) drives the response to environmental changes.</p>
+          <span class="tech">ESP32 &middot; Arduino IDE &middot; Python &middot; Adafruit IO &middot; Firebase &middot; MQTT &middot; KNN</span>
+          <a href="https://kishore01112003.github.io/Portfolio/smart/Smart%20IoT%20System%20for%20Automated%20Rain%20Detection.docx" target="_blank" rel="noopener">Read
